@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+
+# macOS
+.DS_Store
+._*
+
+# Generated reports (keep directory)
+2_reports/*
+!2_reports/.gitkeep
+
+# Repair backups (keep directory)
+4_backups/*
+!4_backups/.gitkeep
+
+# Temporary/re-encoded audio files
+*_reencoded.mp3
+*_repair_*.mp3
+
+# Editors
+.vscode/
+.idea/
