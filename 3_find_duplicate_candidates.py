@@ -35,7 +35,7 @@ def normalize_text(value: str) -> str:
         r"^\s*\d{1,3}\s*[-._)]*\s*",          # 01 Angel
         r"^\s*\[[A-Z0-9]+\]\s*",              # [F1] Dexter
         r"^\s*\([A-Z0-9]+\)\s*",              # (B1) Tempura
-        r"^\s*[A-Z]\d?\s*[-._)]*\s*",         # A1 Track
+        r"^\s*[A-Z]\d+\s*[-._)]*\s*",          # A1 Track
     ]
 
     for pattern in patterns:
@@ -58,11 +58,9 @@ def read_rows(path: Path) -> list[dict[str, str]]:
 
 
 def choose_recommendation(group: list[dict[str, str]]) -> str:
-    statuses = {row.get("status", "") for row in group}
+    statuses = {row.get("health_status", "") for row in group}
 
-    if "CORRUPT" in statuses and any(
-        status in {"OK", "CHECK", "SUSPECT"} for status in statuses
-    ):
+    if "AUDIO_CORRUPT" in statuses and "CLEAN" in statuses:
         return "REVIEW_BAD_DUPLICATE"
 
     if len({row.get("size_bytes", "") for row in group}) == 1:
@@ -101,7 +99,7 @@ def main() -> int:
                 "folder": folder,
                 "normalized_name": normalized_name,
                 "filename": row.get("filename", ""),
-                "status": row.get("status", ""),
+                "health_status": row.get("health_status", ""),
                 "size_bytes": row.get("size_bytes", ""),
                 "duration_seconds": row.get("duration_seconds", ""),
                 "bit_rate": row.get("bit_rate", ""),
@@ -117,6 +115,8 @@ def main() -> int:
             writer = csv.DictWriter(handle, fieldnames=list(output_rows[0].keys()))
             writer.writeheader()
             writer.writerows(output_rows)
+    else:
+        OUTPUT_CSV.write_text("", encoding="utf-8")
 
     bad_duplicate_groups = len({
         row["group_id"]

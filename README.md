@@ -112,12 +112,6 @@ Creates summaries and issue-specific reports such as:
 python3 2a_inspect_corrupt.py
 ```
 
-Filter to a folder, artist, album, or filename:
-
-```bash
-python3 2a_inspect_corrupt.py --path-contains "Efdemin"
-```
-
 The main output is:
 
 - `2_reports/corrupt_diagnostics.csv`
@@ -132,7 +126,7 @@ Output:
 
 - `2_reports/duplicate_candidates.csv`
 
-Candidates are not automatically deleted.
+Candidate detection is based on normalized filenames within the same folder and is intentionally conservative. Candidates are not automatically deleted.
 
 ### 5. Repair recoverable MP3 files
 
@@ -188,7 +182,6 @@ A file can be fully readable by `ffprobe` and decode successfully with FFmpeg wh
 - test a newly re-encoded copy in Roon before replacing an original file;
 - after replacing files, trigger a Roon rescan when needed.
 
-A dedicated Roon compatibility analyzer is planned for a future release.
 
 ## Safety principles
 

@@ -25,6 +25,7 @@ venv/
 # Temporary/re-encoded audio files
 *_reencoded.mp3
 *_repair_*.mp3
+*.roonfix.tmp.mp3
 
 # Editors
 .vscode/

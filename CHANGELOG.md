@@ -2,6 +2,20 @@
 
 All notable changes to this project are documented here.
 
+## 1.0.1 — 2026-08-18
+
+### Fixed
+
+- Updated duplicate detection to use the current `health_status` field and `CLEAN` / `AUDIO_CORRUPT` values.
+- Prevented a stale duplicate report from remaining when no duplicate candidates are found.
+- Fixed filename normalization so artist/title names beginning with a letter are not mistaken for vinyl side prefixes.
+- Corrected README examples so they only document arguments supported by the current scripts.
+
+### Cleaned
+
+- Removed generated reports, repair backups, Python caches, and macOS metadata from the project handoff.
+- Removed forward-looking feature notes so the README describes the finished project only.
+
 ## 1.0.0 — 2026-07-19
 
 ### Added

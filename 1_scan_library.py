@@ -5,9 +5,9 @@ import json
 import subprocess
 import sys
 import time
+from importlib import import_module
 from pathlib import Path
 from typing import Any
-from importlib import import_module
 
 from mutagen.id3 import ID3, ID3NoHeaderError
 
